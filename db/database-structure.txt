@@ -1,0 +1,71 @@
+Структура БД
+
+
+
+====================================================================================================================================================
+
+
+
+1. Таблица "computers"
+
+id INTEGER PRIMARY KEY AUTOINCREMENT	        
+ID компьютера
+
+inventory_number TEXT UNIQUE NOT NULL	        
+инвентарный номер ПК (у каждого уникальный)
+
+location TEXT NOT NULL 			                
+кабинет, где находится 
+
+
+
+====================================================================================================================================================
+
+
+
+2. Таблица "categories"
+
+id INTEGER PRIMARY KEY AUTOINCREMENT	        
+ID категории поломки
+
+breaking TEXT UNIQUE NOT NULL		            
+поломка (не включается (won't turn on), нет сети (no network), недостаточно прав (insufficient permissions), другое (other))
+
+
+
+====================================================================================================================================================
+
+
+
+3. Таблица "applications"
+
+id INTEGER PRIMARY KEY AUTOINCREMENT	        
+ID заявки
+
+id_computer INTEGER NOT NULL		            
+номер ПК (связать с полем id в таблице computers)
+
+id_category INTEGER NOT NULL		            
+что за категория поломки (связать с полем id в таблице categories)
+
+name TEXT NOT NULL			                    
+кто отправил заявку
+
+status INTEGER NOT NULL			                
+0 - выполнена, 1 - в процессе
+
+time_departure TEXT NOT NULL		            
+время, когда была отправлена заявка
+
+time_close TEXT				                    
+время закрытия заявки (если заявка не закрыта - NULL)
+
+FOREIGN KEY (id_computer) REFERENCES computers (id) 
+внешний ключ с таблицей categories (applications.id_computer = computers.id)
+
+FOREIGN KEY (id_category) REFERENCES categories (id)
+внешний ключ с таблицей categories (applications.id_category = categories.id)
+
+
+
+====================================================================================================================================================
