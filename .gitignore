@@ -10,21 +10,15 @@ __pycache__/
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+
+# База данных и её журналы
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 
 # IDE
 .vscode/
@@ -38,17 +32,10 @@ wheels/
 Thumbs.db
 desktop.ini
 
-# База данных SQLite (не коммитить, если содержит реальные данные)
-*.db
-*.sqlite
-*.sqlite3
-
-# CSV файлы с тестовыми данными (опционально - можно коммитить)
-# *.csv
-
-# Логи
+# Логи и временные файлы
 *.log
-
-# Временные файлы
 *.tmp
 *.temp
+
+# Папка для отчета
+for_report/
